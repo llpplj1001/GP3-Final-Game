@@ -19,6 +19,12 @@ func process_movement():
 	play_animation(direction)
 	
 	
+func process_animation(direction):
+	if velocity != Vector2.ZERO:
+		play_animation("run", direction)
+	else:
+		play_animation("Idel", direction)
+
 
 func play_animation(dir: Vector2):
 	if dir.x > 0:

@@ -229,6 +229,21 @@ region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1kp85"]
 animations = [{
+"frames": [],
+"loop": true,
+"name": &"Idel_down",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"Idel_side",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"Idel_up",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wyqjk")
@@ -242,7 +257,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y1dt5")
 }],
-"loop": true,
+"loop": false,
 "name": &"hit_down",
 "speed": 6.0
 }, {
@@ -259,7 +274,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ucfvk")
 }],
-"loop": true,
+"loop": false,
 "name": &"hit_side",
 "speed": 6.0
 }, {
@@ -276,7 +291,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_skrk8")
 }],
-"loop": true,
+"loop": false,
 "name": &"hit_up",
 "speed": 6.0
 }, {
@@ -305,7 +320,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mbxdm")
 }],
-"loop": true,
+"loop": false,
 "name": &"pierce_down",
 "speed": 6.0
 }, {
@@ -334,7 +349,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fhkdx")
 }],
-"loop": true,
+"loop": false,
 "name": &"pierce_side",
 "speed": 6.0
 }, {
@@ -363,7 +378,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j6lyf")
 }],
-"loop": true,
+"loop": false,
 "name": &"pierce_up",
 "speed": 6.0
 }, {
@@ -386,7 +401,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6ct3r")
 }],
-"loop": true,
+"loop": false,
 "name": &"running_down",
 "speed": 6.0
 }, {
@@ -409,7 +424,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_el80s")
 }],
-"loop": true,
+"loop": false,
 "name": &"running_side",
 "speed": 6.0
 }, {
@@ -432,7 +447,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1rslu")
 }],
-"loop": true,
+"loop": false,
 "name": &"running_up",
 "speed": 6.0
 }]
@@ -442,4 +457,4 @@ script = ExtResource("1_ij6vw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=377968421]
 sprite_frames = SubResource("SpriteFrames_1kp85")
-animation = &"running_side"
+animation = &"Idel_down"
