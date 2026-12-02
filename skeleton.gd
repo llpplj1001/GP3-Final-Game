@@ -1,24 +1,41 @@
 extends CharacterBody2D
 
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const SPEED = 100.0
 
+var health : int = 100
+var target = null
 
 func _physics_process(delta: float) -> void:
-	
+	if target:
+		_attack(delta)
 
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+func _attack(delta: float) -> void:
+	var direction = (target.position - position).normalized()
+	position += direction * SPEED * delta
+	animated_sprite_2d.play("Run")
 
-	move_and_slide()
+
+func take_damage(damage: int, attacker_position: Vector2) -> void:
+	health -= damage
+	print(health)
+	take_damage_sound.play()
+	var knockback_direction = (position - attacker_position).normalized()
+	position += knockback_direction * SPEED
+
+
+
+
+func _on_sight_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		print("Player dectected")
+		target = body
+
+
+func _on_sight_body_exited(body: Node2D) -> void:
+	if body.name == "Player":
+		target = null
+		animated_sprite_2d.play("Idel")

@@ -135,12 +135,34 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sv33q"]
+size = Vector2(20, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uaaco"]
+size = Vector2(34, 34)
+
 [node name="Skeleton" type="CharacterBody2D" unique_id=1928958518]
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_sv33q")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1288246556]
 position = Vector2(1, -16)
 sprite_frames = SubResource("SpriteFrames_d56fl")
-animation = &"Idel"
-frame = 3
-frame_progress = 1.0
+animation = &"Run"
+autoplay = "Idel"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=963058750]
+position = Vector2(-1, -15)
+shape = SubResource("RectangleShape2D_sv33q")
+
+[node name="Sight" type="Area2D" parent="." unique_id=512414449]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=744110691]
+position = Vector2(-1, -15)
+shape = SubResource("RectangleShape2D_uaaco")
+
+[node name="TakeDamage" type="AudioStreamPlayer2D" parent="." unique_id=923381408]
+
+[connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
+[connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]
