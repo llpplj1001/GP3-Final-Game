@@ -12,9 +12,9 @@ var is_attacking: bool = false
 func _physics_process(delta: float) -> void:
 	process_movement()
 	move_and_slide()
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_just_pressed("attack") and not is_attacking:
 		attack()
-
+	
 
 
 func process_movement():
@@ -29,6 +29,8 @@ func process_movement():
 	
 	
 func process_animation(direction):
+	if is_attacking:
+		return
 	if velocity != Vector2.ZERO:
 		play_animation("running", last_direction)
 	else:
@@ -37,18 +39,28 @@ func process_animation(direction):
 
 
 func play_animation(prefix: String, dir: Vector2):
-	if dir.x != 0:
+	if abs(dir.x) > abs(dir.y):
 		animated_sprite_2d.flip_h = dir.x < 0
 		animated_sprite_2d.play(prefix + "_side")
+
 	elif dir.y < 0:
+		animated_sprite_2d.flip_h = false
 		animated_sprite_2d.play(prefix + "_up")
-	elif dir.y > 0:
+
+	else:
+		animated_sprite_2d.flip_h = false
 		animated_sprite_2d.play(prefix + "_down")
 		
 		
 		
 func attack():
 	is_attacking = true
-	play_animation("Attack", last_direction)
-	print("Attack")
 	
+	print("Attack")
+	var mouse_direction = (get_global_mouse_position() - global_position).normalized()
+	last_direction = mouse_direction
+	play_animation("pierce", last_direction)
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if is_attacking:
+		is_attacking = false
