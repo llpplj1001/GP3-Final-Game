@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://4yovjvoi5fe8" path="res://skeleton.gd" id="1_sv33q"]
 [ext_resource type="Texture2D" uid="uid://cyvf4d7xy2e4w" path="res://Pixel Crawler - Free Pack/Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Idle/Idle-Sheet.png" id="2_r6xse"]
 [ext_resource type="Texture2D" uid="uid://b3dvbx2vxefgr" path="res://Pixel Crawler - Free Pack/Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Run/Run-Sheet.png" id="4_uaaco"]
+[ext_resource type="AudioStream" uid="uid://deb3vou2naoq1" path="res://Pixel Crawler - Free Pack/Audio/skeleton-dying.mp3" id="5_uaaco"]
+[ext_resource type="PackedScene" uid="uid://bxq7ybry5vnyf" path="res://health_bar.tscn" id="6_ymvsc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sv33q"]
 atlas = ExtResource("1_plk42")
@@ -163,6 +165,10 @@ position = Vector2(-1, -15)
 shape = SubResource("RectangleShape2D_uaaco")
 
 [node name="TakeDamage" type="AudioStreamPlayer2D" parent="." unique_id=923381408]
+stream = ExtResource("5_uaaco")
+
+[node name="HealthBar" parent="." unique_id=196831882 instance=ExtResource("6_ymvsc")]
+position = Vector2(-23, -41)
 
 [connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
 [connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]

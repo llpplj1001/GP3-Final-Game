@@ -1,7 +1,19 @@
 [gd_scene format=3 uid="uid://bxq7ybry5vnyf"]
 
+[ext_resource type="Texture2D" uid="uid://bfpl3x5hxdpt1" path="res://Pixel Bar Starter Pack/Bar_Body_2.png" id="1_kdjhy"]
+[ext_resource type="Script" uid="uid://b0yoxsrh3rfhc" path="res://health_bar.gd" id="1_srckl"]
+[ext_resource type="Texture2D" uid="uid://h7n60jm031x3" path="res://Pixel Bar Starter Pack/Bar_Fill_Red.png" id="2_srckl"]
+
 [node name="HealthBar" type="Node2D" unique_id=196831882]
+script = ExtResource("1_srckl")
 
 [node name="HealthUnder" type="Sprite2D" parent="." unique_id=120285706]
+texture = ExtResource("1_kdjhy")
+centered = false
 
 [node name="Health" type="Sprite2D" parent="." unique_id=1697782577]
+position = Vector2(1, 2)
+texture = ExtResource("2_srckl")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 46, 5)

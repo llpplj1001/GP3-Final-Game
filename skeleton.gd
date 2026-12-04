@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var take_damage_sound: AudioStreamPlayer2D = $TakeDamageSound
+@onready var health_bar: Node2D = $HealthBar
 
 const SPEED = 100.0
 const KNOCKBACK_FORCE: int = 100
@@ -26,7 +27,7 @@ func _attack(delta: float) -> void:
 
 func take_damage(damage: int, attacker_position: Vector2) -> void:
 	health -= damage
-	print(health)
+	health_bar.update_health(health)
 	if health <= 0:
 		_die()
 	else:
