@@ -45,6 +45,8 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 func _die() -> void:
 	is_alive = false
 	animated_sprite_2d.play("Death")
+	take_damage_sound.pitch_scale = 0.5
+	take_damage_sound.play()
 
 	$CollisionShape2D.set_deferred("disabled", true)
 	$Sight/CollisionShape2D.set_disabled("disabled", true)
