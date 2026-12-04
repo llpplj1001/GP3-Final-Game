@@ -8,3 +8,4 @@
 [node name="Player" parent="." unique_id=786799037 instance=ExtResource("1_ig7tw")]
 
 [node name="Skeleton" parent="." unique_id=1928958518 instance=ExtResource("2_0xm2m")]
+position = Vector2(59, 39)

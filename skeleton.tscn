@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://4yovjvoi5fe8" path="res://skeleton.gd" id="1_sv33q"]
 [ext_resource type="Texture2D" uid="uid://cyvf4d7xy2e4w" path="res://Pixel Crawler - Free Pack/Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Idle/Idle-Sheet.png" id="2_r6xse"]
 [ext_resource type="Texture2D" uid="uid://b3dvbx2vxefgr" path="res://Pixel Crawler - Free Pack/Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Run/Run-Sheet.png" id="4_uaaco"]
+[ext_resource type="Texture2D" uid="uid://er00jyj132bi" path="res://Pixel Crawler - Free Pack/Weapons/Wood/Wood.png" id="5_rwpf0"]
 [ext_resource type="AudioStream" uid="uid://deb3vou2naoq1" path="res://Pixel Crawler - Free Pack/Audio/skeleton-dying.mp3" id="5_uaaco"]
 [ext_resource type="PackedScene" uid="uid://bxq7ybry5vnyf" path="res://health_bar.tscn" id="6_ymvsc"]
 
@@ -71,6 +72,18 @@ region = Rect2(256, 0, 64, 64)
 atlas = ExtResource("4_uaaco")
 region = Rect2(320, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qv3qp"]
+atlas = ExtResource("5_rwpf0")
+region = Rect2(48, 48, 16, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvw1e"]
+atlas = ExtResource("5_rwpf0")
+region = Rect2(64, 48, 16, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyyii"]
+atlas = ExtResource("5_rwpf0")
+region = Rect2(80, 48, 16, 53)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_d56fl"]
 animations = [{
 "frames": [{
@@ -135,6 +148,20 @@ animations = [{
 "loop": false,
 "name": &"Run",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qv3qp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvw1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyyii")
+}],
+"loop": false,
+"name": &"new_animation",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sv33q"]
@@ -151,7 +178,7 @@ script = ExtResource("1_sv33q")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1288246556]
 position = Vector2(1, -16)
 sprite_frames = SubResource("SpriteFrames_d56fl")
-animation = &"Death"
+animation = &"new_animation"
 autoplay = "Idel"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=963058750]
