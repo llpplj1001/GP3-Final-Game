@@ -149,7 +149,7 @@ script = ExtResource("1_sv33q")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1288246556]
 position = Vector2(1, -16)
 sprite_frames = SubResource("SpriteFrames_d56fl")
-animation = &"Run"
+animation = &"Death"
 autoplay = "Idel"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=963058750]

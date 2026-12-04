@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bxq7ybry5vnyf"]
+
+[node name="HealthBar" type="Node2D" unique_id=196831882]
+
+[node name="HealthUnder" type="Sprite2D" parent="." unique_id=120285706]
+
+[node name="Health" type="Sprite2D" parent="." unique_id=1697782577]
