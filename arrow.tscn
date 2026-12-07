@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cae0h3gp7i4v3"]
+
+[ext_resource type="Script" uid="uid://dwtsy3wg6iupn" path="res://arrow.gd" id="1_2ndhl"]
+[ext_resource type="Texture2D" uid="uid://er00jyj132bi" path="res://Pixel Crawler - Free Pack/Weapons/Wood/Wood.png" id="2_acd0x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6a6ax"]
+atlas = ExtResource("2_acd0x")
+region = Rect2(28, 3, 23, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ndhl"]
+size = Vector2(17, 8)
+
+[node name="Arrow" type="Area2D" unique_id=2143787487]
+collision_layer = 2
+script = ExtResource("1_2ndhl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=268178137]
+texture = SubResource("AtlasTexture_6a6ax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1126982374]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_2ndhl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

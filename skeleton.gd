@@ -4,6 +4,21 @@ extends CharacterBody2D
 @onready var take_damage_sound: AudioStreamPlayer2D = $TakeDamageSound
 @onready var health_bar: Node2D = $HealthBar
 
+@export var arrow_scene: PackedScene
+
+@onready var bow_sprite: AnimatedSprite2D = $BowSprite
+@onready var arrow_spawn: Marker2D = $ArrowSpawn
+
+var attack_cooldown: float = 1.5
+var attack_timer: float = 0.0
+
+const ATTACK_RANGE: float = 180.0
+
+
+
+
+
+
 const SPEED = 100.0
 const KNOCKBACK_FORCE: int = 100
 
@@ -13,16 +28,46 @@ var is_alive: bool = true
 var health : int = 100
 var target = null
 
+
 func _physics_process(delta: float) -> void:
 	if is_alive and target:
 		_attack(delta)
 
 
-
 func _attack(delta: float) -> void:
-	var direction = (target.position - position).normalized()
-	position += direction * SPEED * delta
-	animated_sprite_2d.play("Run")
+	var direction = (target.global_position - global_position).normalized()
+	var distance = global_position.distance_to(target.global_position)
+
+	attack_timer -= delta
+
+	if distance > ATTACK_RANGE:
+		# Move towards player
+		velocity = direction * SPEED
+		move_and_slide()
+		animated_sprite_2d.play("Run")
+	else:
+		# Stop moving and shoot
+		velocity = Vector2.ZERO
+		animated_sprite_2d.play("Idel")
+
+		if attack_timer <= 0:
+			shoot_arrow(direction)
+			attack_timer = attack_cooldown
+
+	# Face the player
+	animated_sprite_2d.flip_h = direction.x < 0
+	bow_sprite.flip_h = direction.x < 0
+
+
+func shoot_arrow(direction: Vector2) -> void:
+	bow_sprite.play("Bow")
+
+	var arrow = arrow_scene.instantiate()
+
+	get_tree().current_scene.add_child(arrow)
+
+	arrow.global_position = arrow_spawn.global_position
+	arrow.setup(direction)
 
 
 func take_damage(damage: int, attacker_position: Vector2) -> void:
@@ -50,7 +95,7 @@ func _die() -> void:
 	take_damage_sound.play()
 
 	$CollisionShape2D.set_deferred("disabled", true)
-	$Sight/CollisionShape2D.set_disabled("disabled", true)
+	$Sight/CollisionShape2D.set_deferred("disabled", true)
 
 
 func _on_sight_body_entered(body: Node2D) -> void:

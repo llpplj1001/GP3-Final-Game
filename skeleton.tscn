@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://1wwp8sh1sqap" path="res://Pixel Crawler - Free Pack/Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Death/Death-Sheet.png" id="1_plk42"]
 [ext_resource type="Script" uid="uid://4yovjvoi5fe8" path="res://skeleton.gd" id="1_sv33q"]
+[ext_resource type="PackedScene" uid="uid://cae0h3gp7i4v3" path="res://arrow.tscn" id="2_ew5mc"]
 [ext_resource type="Texture2D" uid="uid://cyvf4d7xy2e4w" path="res://Pixel Crawler - Free Pack/Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Idle/Idle-Sheet.png" id="2_r6xse"]
 [ext_resource type="Texture2D" uid="uid://b3dvbx2vxefgr" path="res://Pixel Crawler - Free Pack/Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Run/Run-Sheet.png" id="4_uaaco"]
 [ext_resource type="Texture2D" uid="uid://er00jyj132bi" path="res://Pixel Crawler - Free Pack/Weapons/Wood/Wood.png" id="5_rwpf0"]
@@ -162,8 +163,8 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_iyyii")
 }],
-"loop": false,
-"name": &"default",
+"loop": true,
+"name": &"Bow",
 "speed": 5.0
 }]
 
@@ -177,6 +178,7 @@ size = Vector2(34, 34)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_sv33q")
+arrow_scene = ExtResource("2_ew5mc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1288246556]
 position = Vector2(1, -16)
@@ -184,10 +186,11 @@ sprite_frames = SubResource("SpriteFrames_d56fl")
 animation = &"Idel"
 autoplay = "Idel"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=1356123309]
+[node name="Bow Sprite" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=1356123309]
 position = Vector2(14, 9)
 sprite_frames = SubResource("SpriteFrames_nnwmq")
-frame_progress = 0.10203513
+animation = &"Bow"
+speed_scale = 5.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=963058750]
 position = Vector2(-1, -15)
@@ -204,6 +207,8 @@ stream = ExtResource("5_uaaco")
 
 [node name="HealthBar" parent="." unique_id=196831882 instance=ExtResource("6_ymvsc")]
 position = Vector2(-23, -41)
+
+[node name="Arrow Spawn" type="Marker2D" parent="." unique_id=193758455]
 
 [connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
 [connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]
