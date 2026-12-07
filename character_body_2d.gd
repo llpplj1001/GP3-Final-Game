@@ -4,14 +4,27 @@ extends CharacterBody2D
 const SPEED = 300.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var swingsword: AudioStreamPlayer2D = $Swingsword
+@onready var hitbox: Area2D = $Hitbox
+
+
 
 var last_direction: Vector2 = Vector2.RIGHT
-
 var is_attacking: bool = false
+var hitbox_offset: Vector2
+
+
+var attack_direction: Vector2 = Vector2.RIGHT
+
+
+func _ready() -> void:
+	hitbox_offset = hitbox.position
+
+
 
 func _physics_process(delta: float) -> void:
-	process_movement()
-	move_and_slide()
+	hitbox.monitoring = false
+	
 	if Input.is_action_just_pressed("attack") and not is_attacking:
 		attack()
 	
@@ -25,6 +38,7 @@ func process_movement():
 		last_direction = direction
 	else:
 		velocity = Vector2.ZERO
+
 	process_animation(last_direction)
 	
 	
@@ -53,14 +67,40 @@ func play_animation(prefix: String, dir: Vector2):
 		
 		
 		
+
 func attack():
 	is_attacking = true
-	
-	print("Attack")
-	var mouse_direction = (get_global_mouse_position() - global_position).normalized()
-	last_direction = mouse_direction
-	play_animation("pierce", last_direction)
+	hitbox.monitoring = true
+	attack_direction = (get_global_mouse_position() - global_position).normalized()
+
+	last_direction = attack_direction
+
+	# Move hitbox toward mouse
+	hitbox.position = attack_direction * 30.0
+
+	play_animation("pierce", attack_direction)
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if is_attacking:
 		is_attacking = false
+
+
+func update_hitbox_offset():
+	var x := hitbox_offset.x
+	var y := hitbox_offset.y
+	
+	
+	match last_direction:
+		Vector2.LEFT:
+			hitbox.position = Vector2(-x, y)
+		Vector2.RIGHT:
+			hitbox.position = Vector2(x, y)
+		Vector2.UP:
+			hitbox.position = Vector2(y, -x)
+		Vector2.DOWN:
+			hitbox.position = Vector2(-y, x)
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if is_attacking:
+		print("hit")
