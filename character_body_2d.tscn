@@ -539,6 +539,8 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebjds"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k85er"]
 size = Vector2(43, 43)
 
@@ -551,9 +553,15 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_1kp85")
 animation = &"pierce_up"
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1712614465]
+position = Vector2(0, 6.666667)
+scale = Vector2(2.3, 2.3)
+shape = SubResource("RectangleShape2D_ebjds")
+
 [node name="Swingsword" type="AudioStreamPlayer2D" parent="." unique_id=259975177]
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=375135512]
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=853293065]
 position = Vector2(0.6666641, 4.6666665)

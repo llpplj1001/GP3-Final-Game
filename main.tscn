@@ -10,3 +10,4 @@
 [node name="Skeleton" parent="." unique_id=1928958518 instance=ExtResource("2_0xm2m")]
 position = Vector2(344, 125)
 scale = Vector2(3, 3)
+collision_layer = 1

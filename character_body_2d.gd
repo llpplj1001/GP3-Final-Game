@@ -24,15 +24,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	hitbox.monitoring = false
-	
+	if not is_attacking:
+		process_movement()
+		move_and_slide()
 	if Input.is_action_just_pressed("attack") and not is_attacking:
 		attack()
-	
+
 
 
 func process_movement():
 	var direction := Input.get_vector("Left", "Right", "Up", "Down")
-
+	
 	if direction != Vector2.ZERO:
 		velocity = direction * SPEED
 		last_direction = direction
@@ -75,7 +77,7 @@ func attack():
 
 	last_direction = attack_direction
 
-	# Move hitbox toward mouse
+
 	hitbox.position = attack_direction * 30.0
 
 	play_animation("pierce", attack_direction)
@@ -103,4 +105,4 @@ func update_hitbox_offset():
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if is_attacking:
-		print("hit")
+		print("HIT!")

@@ -9,6 +9,35 @@
 [ext_resource type="AudioStream" uid="uid://deb3vou2naoq1" path="res://Pixel Crawler - Free Pack/Audio/skeleton-dying.mp3" id="5_uaaco"]
 [ext_resource type="PackedScene" uid="uid://bxq7ybry5vnyf" path="res://health_bar.tscn" id="6_ymvsc"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qv3qp"]
+atlas = ExtResource("5_rwpf0")
+region = Rect2(48, 48, 16, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvw1e"]
+atlas = ExtResource("5_rwpf0")
+region = Rect2(64, 48, 16, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyyii"]
+atlas = ExtResource("5_rwpf0")
+region = Rect2(80, 48, 16, 53)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nnwmq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qv3qp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvw1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyyii")
+}],
+"loop": true,
+"name": &"Bow",
+"speed": 1.0
+}]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_sv33q"]
 atlas = ExtResource("1_plk42")
 region = Rect2(0, 0, 64, 48)
@@ -139,40 +168,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qv3qp"]
-atlas = ExtResource("5_rwpf0")
-region = Rect2(48, 48, 16, 53)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yvw1e"]
-atlas = ExtResource("5_rwpf0")
-region = Rect2(64, 48, 16, 53)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iyyii"]
-atlas = ExtResource("5_rwpf0")
-region = Rect2(80, 48, 16, 53)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_nnwmq"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qv3qp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yvw1e")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iyyii")
-}],
-"loop": true,
-"name": &"Bow",
-"speed": 1.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sv33q"]
 size = Vector2(20, 30)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uaaco"]
-size = Vector2(34, 34)
+[sub_resource type="CircleShape2D" id="CircleShape2D_ew5mc"]
+radius = 217.0
 
 [node name="Skeleton" type="CharacterBody2D" unique_id=1928958518]
 collision_layer = 2
@@ -180,19 +180,19 @@ collision_mask = 0
 script = ExtResource("1_sv33q")
 arrow_scene = ExtResource("2_ew5mc")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1288246556]
-position = Vector2(1, -16)
-sprite_frames = SubResource("SpriteFrames_d56fl")
-animation = &"Idel"
-autoplay = "Idel"
-
-[node name="Bow Sprite" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=1356123309]
-position = Vector2(14, 9)
+[node name="Bow Sprite" type="AnimatedSprite2D" parent="." unique_id=1356123309]
+position = Vector2(15, -7)
 sprite_frames = SubResource("SpriteFrames_nnwmq")
 animation = &"Bow"
 frame = 1
 frame_progress = 0.3087499
 speed_scale = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1288246556]
+position = Vector2(1, -16)
+sprite_frames = SubResource("SpriteFrames_d56fl")
+animation = &"Idel"
+autoplay = "Idel"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=963058750]
 position = Vector2(-1, -15)
@@ -202,7 +202,7 @@ shape = SubResource("RectangleShape2D_sv33q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=744110691]
 position = Vector2(-1, -15)
-shape = SubResource("RectangleShape2D_uaaco")
+shape = SubResource("CircleShape2D_ew5mc")
 
 [node name="TakeDamage" type="AudioStreamPlayer2D" parent="." unique_id=923381408]
 stream = ExtResource("5_uaaco")

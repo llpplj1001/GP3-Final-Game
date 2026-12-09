@@ -1,12 +1,11 @@
-
 extends CharacterBody2D
 
 # Nodes
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var take_damage_sound: AudioStreamPlayer2D = $TakeDamageSound
 @onready var health_bar: Node2D = $HealthBar
-@onready var bow_sprite: AnimatedSprite2D = $BowSprite
 @onready var arrow_spawn: Marker2D = $ArrowSpawn
+@onready var bow_sprite: AnimatedSprite2D = $"Bow Sprite"
 
 # Arrow settings
 @export var arrow_scene: PackedScene
@@ -75,20 +74,21 @@ func _attack(delta: float) -> void:
 
 func shoot_arrow(direction: Vector2) -> void:
 
-	# Play bow animation
 	bow_sprite.play("Bow")
 
-	# Wait until the bow animation reaches the shooting frame
 	await get_tree().create_timer(0.3).timeout
 
-	# Create arrow
+	if not is_alive:
+		return
+
+	if arrow_scene == null:
+		print("Arrow scene is not assigned!")
+		return
+
 	var arrow = arrow_scene.instantiate()
 	get_tree().current_scene.add_child(arrow)
 
-	# Set arrow position
 	arrow.global_position = arrow_spawn.global_position
-
-	# Shoot towards player
 	arrow.setup(direction)
 
 
