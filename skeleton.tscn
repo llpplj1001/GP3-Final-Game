@@ -111,7 +111,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sh88d")
 }],
-"loop": false,
+"loop": true,
 "name": &"Idel",
 "speed": 5.0
 }, {
@@ -165,7 +165,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Bow",
-"speed": 5.0
+"speed": 1.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sv33q"]
@@ -190,6 +190,8 @@ autoplay = "Idel"
 position = Vector2(14, 9)
 sprite_frames = SubResource("SpriteFrames_nnwmq")
 animation = &"Bow"
+frame = 1
+frame_progress = 0.3087499
 speed_scale = 5.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=963058750]

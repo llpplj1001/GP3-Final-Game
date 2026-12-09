@@ -5,18 +5,25 @@ extends Area2D
 
 var direction: Vector2 = Vector2.RIGHT
 
-func setup(dir: Vector2):
+
+# Set arrow direction when spawned
+func setup(dir: Vector2) -> void:
 	direction = dir.normalized()
 	rotation = direction.angle()
 
 
-func _physics_process(delta):
+# Move arrow
+func _physics_process(delta: float) -> void:
 	global_position += direction * speed * delta
 
 
-func _on_body_entered(body: Node2D):
-	if body.is_in_group("player"):
-		if body.has_method("take_damage"):
-			body.take_damage(damage)
+# Detect collision
+func _on_body_entered(body: Node2D) -> void:
 
+	# Damage player
+	if body.name == "Player":
+		if body.has_method("take_damage"):
+			body.take_damage(damage, global_position)
+
+	# Destroy arrow after hitting something
 	queue_free()

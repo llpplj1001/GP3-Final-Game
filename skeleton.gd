@@ -1,96 +1,130 @@
+
 extends CharacterBody2D
 
+# Nodes
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var take_damage_sound: AudioStreamPlayer2D = $TakeDamageSound
 @onready var health_bar: Node2D = $HealthBar
-
-@export var arrow_scene: PackedScene
-
 @onready var bow_sprite: AnimatedSprite2D = $BowSprite
 @onready var arrow_spawn: Marker2D = $ArrowSpawn
 
-var attack_cooldown: float = 1.5
-var attack_timer: float = 0.0
+# Arrow settings
+@export var arrow_scene: PackedScene
+@export var shoot_cooldown: float = 1.5
 
+# Enemy settings
+const SPEED: float = 100.0
+const KNOCKBACK_FORCE: float = 100.0
 const ATTACK_RANGE: float = 180.0
 
-
-
-
-
-
-const SPEED = 100.0
-const KNOCKBACK_FORCE: int = 100
-
+# Health
+var health: int = 100
 var is_alive: bool = true
 
+# Player detection
+var target: Node2D = null
 
-var health : int = 100
-var target = null
+# Attack
+var attack_timer: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
-	if is_alive and target:
+
+	if not is_alive:
+		return
+
+	if target != null and is_instance_valid(target):
 		_attack(delta)
+	else:
+		velocity = Vector2.ZERO
+		move_and_slide()
 
 
+# Movement and attacking
 func _attack(delta: float) -> void:
+
 	var direction = (target.global_position - global_position).normalized()
 	var distance = global_position.distance_to(target.global_position)
 
 	attack_timer -= delta
 
+	# Move towards player
 	if distance > ATTACK_RANGE:
-		# Move towards player
+
 		velocity = direction * SPEED
 		move_and_slide()
+
 		animated_sprite_2d.play("Run")
+
+	# Stop and shoot
 	else:
-		# Stop moving and shoot
+
 		velocity = Vector2.ZERO
+		move_and_slide()
+
 		animated_sprite_2d.play("Idel")
 
-		if attack_timer <= 0:
-			shoot_arrow(direction)
-			attack_timer = attack_cooldown
+	if attack_timer <= 0:
+		attack_timer = shoot_cooldown
+		shoot_arrow(direction)
 
-	# Face the player
-	animated_sprite_2d.flip_h = direction.x < 0
-	bow_sprite.flip_h = direction.x < 0
+	# Face player
+		animated_sprite_2d.flip_h = direction.x < 0
+		bow_sprite.flip_h = direction.x < 0
 
 
 func shoot_arrow(direction: Vector2) -> void:
+
+	# Play bow animation
 	bow_sprite.play("Bow")
 
-	var arrow = arrow_scene.instantiate()
+	# Wait until the bow animation reaches the shooting frame
+	await get_tree().create_timer(0.3).timeout
 
+	# Create arrow
+	var arrow = arrow_scene.instantiate()
 	get_tree().current_scene.add_child(arrow)
 
+	# Set arrow position
 	arrow.global_position = arrow_spawn.global_position
+
+	# Shoot towards player
 	arrow.setup(direction)
 
 
+# Take damage
 func take_damage(damage: int, attacker_position: Vector2) -> void:
+
+	if not is_alive:
+		return
+
 	health -= damage
 	health_bar.update_health(health)
+
 	if health <= 0:
 		_die()
+
 	else:
-	
+
 		take_damage_sound.play()
-		var knockback_direction = (position - attacker_position).normalized()
-		var target_position = position + knockback_direction * KNOCKBACK_FORCE
+
+		var knockback_direction = (global_position - attacker_position).normalized()
+		var target_position = global_position + knockback_direction * KNOCKBACK_FORCE
+
 		var tween = create_tween()
 		tween.set_ease(Tween.EASE_OUT)
 		tween.set_trans(Tween.TRANS_CUBIC)
-		tween.tween_property(self,"position",target_position, 0.5)
+		tween.tween_property(self, "global_position", target_position, 0.5)
 
 
-
-
+# Death
 func _die() -> void:
+
 	is_alive = false
+	target = null
+
 	animated_sprite_2d.play("Death")
+
 	take_damage_sound.pitch_scale = 0.5
 	take_damage_sound.play()
 
@@ -98,13 +132,25 @@ func _die() -> void:
 	$Sight/CollisionShape2D.set_deferred("disabled", true)
 
 
+# Player enters sight
 func _on_sight_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
-		print("Player dectected")
+
+	if body.name == "Player" and is_alive:
+		print("Player detected")
 		target = body
 
 
+# Player leaves sight
 func _on_sight_body_exited(body: Node2D) -> void:
-	if body.name == "Player" and is_alive:
+
+	if body == target and is_alive:
 		target = null
+		velocity = Vector2.ZERO
 		animated_sprite_2d.play("Idel")
+		
+func play_run_animation() -> void:
+	if not is_alive:
+		return
+
+	animated_sprite_2d.play("Run")
+	bow_sprite.play("Idel")
