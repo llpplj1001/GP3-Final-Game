@@ -1,3 +1,4 @@
+
 extends Area2D
 
 @export var speed: float = 350.0
@@ -20,10 +21,14 @@ func _physics_process(delta: float) -> void:
 # Detect collision
 func _on_body_entered(body: Node2D) -> void:
 
+	if not is_instance_valid(body):
+		queue_free()
+		return
+
 	# Damage player
 	if body.name == "Player":
 		if body.has_method("take_damage"):
 			body.take_damage(damage, global_position)
 
-	# Destroy arrow after hitting something
+	# Destroy arrow
 	queue_free()

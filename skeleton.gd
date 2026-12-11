@@ -85,7 +85,7 @@ func shoot_arrow(direction: Vector2) -> void:
 	var arrow = arrow_scene.instantiate()
 	get_tree().current_scene.add_child(arrow)
 
-	arrow.global_position = arrow_spawn.global_position
+ssss	arrow.global_position = arrow_spawn.global_position
 	arrow.setup(direction)
 
 
