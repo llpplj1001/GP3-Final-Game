@@ -33,7 +33,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_iyyii")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Bow",
 "speed": 1.0
 }]
@@ -123,7 +123,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vqc8v")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Death",
 "speed": 5.0
 }, {
@@ -140,7 +140,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sh88d")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idel",
 "speed": 5.0
 }, {
@@ -163,7 +163,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c6pi8")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Run",
 "speed": 5.0
 }]

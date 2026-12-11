@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dvjubnmv5v507"]
+
+[ext_resource type="Script" uid="uid://swv8haqcbxxn" path="res://canvas_layer.gd" id="1_v2lfg"]
+[ext_resource type="Texture2D" uid="uid://cyvs3w10q5ibf" path="res://Ninja Adventure - Asset Pack/Ninja Adventure - Asset Pack/Ui/Receptacle/IconHeart.png" id="2_tg4cr"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2095305956]
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 0, 0)
+script = ExtResource("1_v2lfg")
+
+[node name="Hearts" type="HBoxContainer" parent="." unique_id=526028381]
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Heart1" type="TextureRect" parent="Hearts" unique_id=1753373326]
+layout_mode = 2
+texture = ExtResource("2_tg4cr")
+stretch_mode = 2
+
+[node name="Heart2" type="TextureRect" parent="Hearts" unique_id=801687547]
+layout_mode = 2
+texture = ExtResource("2_tg4cr")
+stretch_mode = 2
+
+[node name="Heart3" type="TextureRect" parent="Hearts" unique_id=157580070]
+layout_mode = 2
+texture = ExtResource("2_tg4cr")
+stretch_mode = 2
+
+[node name="Heart4" type="TextureRect" parent="Hearts" unique_id=1342296900]
+layout_mode = 2
+texture = ExtResource("2_tg4cr")
+stretch_mode = 2
+
+[node name="Heart5" type="TextureRect" parent="Hearts" unique_id=668857633]
+layout_mode = 2
+texture = ExtResource("2_tg4cr")
+stretch_mode = 2
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=1019983941]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

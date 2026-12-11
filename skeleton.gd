@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var health_bar: Node2D = $HealthBar
 @onready var arrow_spawn: Marker2D = $ArrowSpawn
 @onready var bow_sprite: AnimatedSprite2D = $"Bow Sprite"
+@onready var arrow: Area2D = $Arrow
+
 
 # Arrow settings
 @export var arrow_scene: PackedScene
@@ -27,6 +29,7 @@ var target: Node2D = null
 var attack_timer: float = 0.0
 
 
+
 func _physics_process(delta: float) -> void:
 
 	if not is_alive:
@@ -41,35 +44,29 @@ func _physics_process(delta: float) -> void:
 
 # Movement and attacking
 func _attack(delta: float) -> void:
-
-	var direction = (target.global_position - global_position).normalized()
-	var distance = global_position.distance_to(target.global_position)
+	var direction := (target.global_position - global_position).normalized()
+	var distance := global_position.distance_to(target.global_position)
 
 	attack_timer -= delta
 
-	# Move towards player
-	if distance > ATTACK_RANGE:
+	# Face player
+	animated_sprite_2d.flip_h = direction.x < 0
+	bow_sprite.flip_h = direction.x < 0
 
+	if distance > ATTACK_RANGE:
+		# Move towards player
 		velocity = direction * SPEED
 		move_and_slide()
-
 		animated_sprite_2d.play("Run")
-
-	# Stop and shoot
 	else:
-
+		# Stop and shoot
 		velocity = Vector2.ZERO
 		move_and_slide()
-
 		animated_sprite_2d.play("Idel")
 
-	if attack_timer <= 0:
-		attack_timer = shoot_cooldown
-		shoot_arrow(direction)
-
-	# Face player
-		animated_sprite_2d.flip_h = direction.x < 0
-		bow_sprite.flip_h = direction.x < 0
+		if attack_timer <= 0:
+			attack_timer = shoot_cooldown
+			shoot_arrow(direction)
 
 
 func shoot_arrow(direction: Vector2) -> void:
